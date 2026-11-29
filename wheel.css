@@ -439,7 +439,9 @@
 
 /* ================= phones: tidy order sheet (clean top bar, X never covers anything) ================= */
 @media (max-width: 899px) {
-  .hero-wheel .tray { overflow: hidden; }
+  /* closed: fully off the screen and hidden, so no strip peeks out under the order bar */
+  .hero-wheel .tray { overflow: hidden; transform: translateY(calc(100% + 60px)); visibility: hidden; transition: transform .42s var(--ease), visibility 0s linear .42s; }
+  .hero-wheel .tray.open { transform: none; visibility: visible; transition: transform .42s var(--ease), visibility 0s; }
   .hero-wheel .tray .tray-body { padding: 4.2rem 1rem 1.4rem; }
   /* a calm top bar: handle + "Your order" + close */
   .hero-wheel .tray::before {

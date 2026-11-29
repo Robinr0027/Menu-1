@@ -69,6 +69,7 @@
   function deliver(name) {
     if (reduced) return;
     santa.classList.remove("cheer"); void santa.offsetWidth; santa.classList.add("cheer");
+    if (innerWidth < 900) return;   // phones: the order message already says it; two bubbles overlap
     say(name ? `Ho ho ho! ${name} added!` : "Ho ho ho!", 2200);
   }
 

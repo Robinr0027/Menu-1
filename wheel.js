@@ -318,7 +318,7 @@
     const chosen = [...cart].filter(([, c]) => c.on).map(([id]) => byId(id));
     const k = chosen.length, unticked = cart.size - k;
     const sel = k ? `${k} chocolate${k > 1 ? "s" : ""} selected` : (cart.size ? "None ticked" : "Nothing selected yet");
-    $("peekSel").textContent = sel;
+    $("peekSel").textContent = k ? `${k} chocolate${k > 1 ? "s" : ""}` : (cart.size ? "None ticked" : "Nothing yet");
     $("traySummary").textContent = k ? `${sel} · ${boxes * 6} pieces · ${inr(total)}` + (unticked ? ` · ${unticked} not ticked` : "") : sel;
     $("selText").textContent = k ? `${k} chocolate${k > 1 ? "s" : ""} · ${boxes * 6} pieces` : "—";
     const giftItems = $("giftItems");
