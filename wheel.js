@@ -183,6 +183,7 @@
         { transform: `translate(${dx}px, ${dy}px) scale(${opts.s1}) rotate(${opts.spin}deg)`, opacity: opts.fade ? 0.2 : 1 },
       ], { duration: opts.ms, easing: "cubic-bezier(.4,.1,.35,1)", fill: "forwards" });
       anim.onfinish = res;
+      setTimeout(res, opts.ms + 600);   // never get stuck if the animation is paused (background tab)
     });
   }
   const gift = $("trayBox");
@@ -230,8 +231,10 @@
     if (!desktop()) { const pk = $("trayPeek"); pk.classList.remove("catch"); void pk.offsetWidth; pk.classList.add("catch"); }
     tray.classList.remove("bump"); void tray.offsetWidth; tray.classList.add("bump");
   }
+  const flying = new Set();   // chocolates on their way to the box (stops double taps adding twice)
   function add(id, srcEl) {
     const c = cart.get(id), p = byId(id);
+    if (flying.has(id)) return;
     if (c) {
       c.on = true;
       render(id);
@@ -244,8 +247,10 @@
       item.classList.remove("lift"); void item.offsetWidth; item.classList.add("lift");
       srcEl = item.querySelector("img");
     }
+    flying.add(id);
     flyToBox(p, srcEl, () => {
-      cart.set(id, { qty: 1, on: true, note: "" });
+      flying.delete(id);
+      if (!cart.has(id)) cart.set(id, { qty: 1, on: true, note: "" });
       render(id);
       catchIt();
       if (window.AMELORA_FUN) window.AMELORA_FUN.deliver(p.name);
@@ -262,7 +267,7 @@
 
   /* ================= order tray ================= */
   function render(flashId) {
-    linesEl.querySelectorAll(".tl").forEach((li) => { if (!cart.has(li.dataset.id)) li.remove(); });
+    linesEl.querySelectorAll(".tl").forEach((li) => { const c = cart.get(li.dataset.id); if (!c || (c.li && c.li !== li)) li.remove(); });
     cart.forEach((c, id) => {
       const p = byId(id);
       if (!c.li || !c.li.isConnected) {
@@ -413,7 +418,7 @@
     let lift = 0;
     [[innerWidth - 30, innerHeight - 20], [innerWidth / 2, innerHeight - 20], [30, innerHeight - 20]].forEach(([x, y]) => {
       const el = document.elementFromPoint(x, y);
-      if (!el || tray.contains(el) || el === document.body || el === document.documentElement || el.closest("main, footer, .site-foot, .santa-hang")) return;
+      if (!el || tray.contains(el) || peek.contains(el) || el === document.body || el === document.documentElement || el.closest("main, footer, .site-foot, .santa-hang")) return;
       let box = el;
       for (let p = el; p && p !== document.body; p = p.parentElement) {
         const pos = getComputedStyle(p).position;

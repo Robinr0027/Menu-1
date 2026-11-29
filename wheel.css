@@ -436,3 +436,32 @@
   #trayPeek .chev { display: none; }
 }
 .sh-thread { background: linear-gradient(#f3dc95, #c4a45e); box-shadow: 0 0 4px rgba(243, 220, 149, .7); }
+
+/* ================= phones: tidy order sheet (clean top bar, X never covers anything) ================= */
+@media (max-width: 899px) {
+  .hero-wheel .tray { overflow: hidden; }
+  .hero-wheel .tray .tray-body { padding: 4.2rem 1rem 1.4rem; }
+  /* a calm top bar: handle + "Your order" + close */
+  .hero-wheel .tray::before {
+    content: "Your order"; position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 3.6rem;
+    display: flex; align-items: center; padding: .4rem 1.2rem 0;
+    font-family: var(--serif); font-style: italic; font-size: 1.45rem; color: var(--ink);
+    background: #f8f3e8; border-bottom: 1px solid #e6dac2; border-radius: 20px 20px 0 0;
+  }
+  .sheet-handle { top: 7px; z-index: 3; }
+  .tray-x {
+    top: .85rem; right: .9rem; width: 38px; height: 38px;
+    background: #fffdf8; color: #5b4a3a; border: 1.5px solid #d9c9a8; box-shadow: none;
+    transition: background .2s, transform .2s var(--ease);
+  }
+  .tray-x svg { width: 16px; height: 16px; }
+  .tray-x svg path { stroke-width: 2.2; }
+  .tray-x:active { transform: scale(.9); background: #efe4cc; }
+  /* the title already sits in the top bar */
+  .hero-wheel .tray-title { display: none; }
+  /* "Back to chocolates" goes to the end of the list instead of under the X */
+  .tray-back { order: 99; align-self: stretch; justify-content: center; margin-top: .2rem; padding: .8rem; }
+  .tray-back svg { transform: rotate(180deg); }
+  /* messages wrap inside the screen instead of running off it */
+  .toast { white-space: normal; text-align: center; width: max-content; max-width: calc(100vw - 2rem); border-radius: 14px; line-height: 1.35; }
+}
