@@ -1,2 +1,2 @@
-/* Site settings */
-window.AMELORA_CONFIG = { priceFactor: 1, label: "", key: "m1" };
+﻿/* Site settings */
+window.AMELORA_CONFIG = { priceFactor: 2, label: "", key: "m2" };
