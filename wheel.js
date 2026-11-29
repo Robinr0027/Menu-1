@@ -166,9 +166,12 @@
   }
 
   /* ================= add: the chocolate flies off the wheel and drops into the order box ================= */
+  // the gift box if it is on screen, otherwise the floating order bar (phones)
+  function inView(el) { const r = el.getBoundingClientRect(); return r.bottom > 60 && r.top < innerHeight - 70; }
   function boxTarget() {
-    if (desktop()) return $("trayBox");
-    return tray.classList.contains("open") ? $("trayBox") : $("trayPeek");
+    const g = $("trayBox");
+    if (desktop() || tray.classList.contains("open")) return g;
+    return $("trayPeek");
   }
   /* the chocolate flies up to Santa in the header; he catches it and throws it into the gift box */
   function flight(el, from, to, opts) {
@@ -223,8 +226,8 @@
     done();
   }
   function catchIt() {
-    if (desktop() || tray.classList.contains("open")) giftPack();
-    else { const pk = $("trayPeek"); pk.classList.remove("catch"); void pk.offsetWidth; pk.classList.add("catch"); }
+    giftPack();
+    if (!desktop()) { const pk = $("trayPeek"); pk.classList.remove("catch"); void pk.offsetWidth; pk.classList.add("catch"); }
     tray.classList.remove("bump"); void tray.offsetWidth; tray.classList.add("bump");
   }
   function add(id, srcEl) {
@@ -252,8 +255,8 @@
   function showLine(id) {
     const c = cart.get(id);
     if (!c || !c.li) return;
-    if (!desktop()) { tray.classList.add("open"); $("trayPeek").setAttribute("aria-expanded", "true"); }
-    c.li.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (!desktop()) openSheet();
+    setTimeout(() => c.li.scrollIntoView({ block: desktop() ? "nearest" : "center", behavior: "smooth" }), desktop() ? 0 : 420);
   }
   C.add.addEventListener("click", () => { if (front >= 0) add(PRODUCTS[front].id); });
 
@@ -375,10 +378,34 @@
   }
 
   /* mobile bottom sheet */
-  $("trayPeek").addEventListener("click", () => {
-    const open = tray.classList.toggle("open");
-    $("trayPeek").setAttribute("aria-expanded", String(open));
-  });
+  // phones: the order panel sits on the page like on a computer; the floating bar jumps to it
+  /* phones: "Your order" opens as a sheet with a big X; the floating bar opens it */
+  const peek = $("trayPeek");
+  document.body.appendChild(peek);                 // keep the bar fixed to the screen, outside the sheet
+  const backdrop = document.createElement("div");
+  backdrop.className = "sheet-backdrop";
+  document.body.appendChild(backdrop);
+  function openSheet() {
+    if (desktop()) return;
+    tray.classList.add("open");
+    document.body.classList.add("sheet-open");
+    peek.setAttribute("aria-expanded", "true");
+    if (!history.state || !history.state.sheet) history.pushState({ sheet: 1 }, "");
+    setTimeout(() => $("trayX").focus(), 50);
+  }
+  function closeSheet(fromHistory) {
+    if (!tray.classList.contains("open")) return;
+    tray.classList.remove("open");
+    document.body.classList.remove("sheet-open");
+    peek.setAttribute("aria-expanded", "false");
+    if (!fromHistory && history.state && history.state.sheet) history.back();
+  }
+  peek.addEventListener("click", openSheet);
+  $("trayX").addEventListener("click", () => closeSheet());
+  $("trayBack").addEventListener("click", () => closeSheet());
+  backdrop.addEventListener("click", () => closeSheet());
+  addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
+  addEventListener("popstate", () => closeSheet(true));   // phone back button closes the sheet
 
   /* if a host badge covers the order bar on phones, lift the bar above it */
   function liftTray() {
@@ -455,5 +482,6 @@
   /* ================= go ================= */
   render();
   if (!reduced) { angle = 140; vel = -6; }
+  setFront(mod(Math.round(-angle / step), n));   // details show straight away, even before the first frame
   requestAnimationFrame(tick);
 })();

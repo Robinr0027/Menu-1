@@ -19,7 +19,7 @@
   const santa = document.createElement("div");
   santa.className = "santa-hang";
   santa.setAttribute("aria-hidden", "true");
-  santa.innerHTML = '<div class="sh-pend"><span class="sh-thread"></span><div class="sh-swing"><img class="sh-img" src="assets/santa-hang.png?v=18" alt="" draggable="false"></div></div><span class="sh-bubble"></span>';
+  santa.innerHTML = '<div class="sh-pend"><span class="sh-thread"></span><div class="sh-swing"><img class="sh-img" src="assets/santa-hang.png?v=27" alt="" draggable="false"></div></div><span class="sh-bubble"></span>';
   document.body.appendChild(santa);
   const bubble = santa.querySelector(".sh-bubble");
   let x = 0, busy = false, bubbleT, hideT;
