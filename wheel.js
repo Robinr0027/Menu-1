@@ -267,6 +267,7 @@
 
   /* ================= order tray ================= */
   function render(flashId) {
+    if (!desktop()) cart.forEach((c) => { c.on = true; });   // phones have no tick boxes: everything in the order is included
     linesEl.querySelectorAll(".tl").forEach((li) => { const c = cart.get(li.dataset.id); if (!c || (c.li && c.li !== li)) li.remove(); });
     cart.forEach((c, id) => {
       const p = byId(id);
@@ -318,6 +319,9 @@
     const chosen = [...cart].filter(([, c]) => c.on).map(([id]) => byId(id));
     const k = chosen.length, unticked = cart.size - k;
     const sel = k ? `${k} chocolate${k > 1 ? "s" : ""} selected` : (cart.size ? "None ticked" : "Nothing selected yet");
+    const badge = $("peekBadge");
+    badge.textContent = k; badge.hidden = k === 0;
+    $("trayPeek").setAttribute("aria-label", k ? `Your order: ${k} chocolate${k > 1 ? "s" : ""}, ${inr(total)}` : "Your order is empty");
     $("peekSel").textContent = k ? `${k} chocolate${k > 1 ? "s" : ""}` : (cart.size ? "None ticked" : "Nothing yet");
     $("traySummary").textContent = k ? `${sel} · ${boxes * 6} pieces · ${inr(total)}` + (unticked ? ` · ${unticked} not ticked` : "") : sel;
     $("selText").textContent = k ? `${k} chocolate${k > 1 ? "s" : ""} · ${boxes * 6} pieces` : "—";

@@ -414,7 +414,9 @@
 /* ================= phones: tidy order sheet (clean top bar, X never covers anything) ================= */
 @media (max-width: 899px) {
   /* closed: fully off the screen and hidden, so no strip peeks out under the order bar */
-  .hero-wheel .tray { overflow: hidden; transform: translateY(calc(100% + 60px)); visibility: hidden; transition: transform .42s var(--ease), visibility 0s linear .42s; }
+  /* align-self: stretch — the computer layout's "align-self: center" made phone browsers size the sheet to its content,
+     so with a few chocolates it grew taller than the screen and the totals / WhatsApp buttons were out of reach */
+  .hero-wheel .tray { align-self: stretch; justify-self: stretch; height: auto; overflow: hidden; transform: translateY(calc(100% + 60px)); visibility: hidden; transition: transform .42s var(--ease), visibility 0s linear .42s; }
   .hero-wheel .tray.open { transform: none; visibility: visible; transition: transform .42s var(--ease), visibility 0s; }
   .hero-wheel .tray .tray-body { padding: 4.2rem 1rem 1.4rem; }
   /* a calm top bar: handle + "Your order" + close */
@@ -442,4 +444,73 @@
   .hero-wheel .turn-next { right: 10px; }
   /* messages wrap inside the screen instead of running off it */
   .toast { white-space: normal; text-align: center; width: max-content; max-width: calc(100vw - 2rem); border-radius: 14px; line-height: 1.35; }
+}
+
+/* ================= phones: simple bag icon + clean order sheet ================= */
+.peek-bag { display: none; }
+@media (max-width: 899px) {
+  /* the floating order button is just a bag with a count */
+  #trayPeek {
+    left: auto; right: 16px; bottom: calc(16px + var(--tray-lift, 0px) + env(safe-area-inset-bottom));
+    width: 62px; height: 62px; min-height: 0; padding: 0; border-radius: 50%;
+    display: grid; place-items: center;
+    background: #c0283f; color: #fff; border: 3px solid #f8f3e8;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .55);
+  }
+  #trayPeek > :not(.peek-bag) { display: none !important; }
+  #trayPeek:active { transform: scale(.92); }
+  .peek-bag { display: grid; place-items: center; position: relative; width: 100%; height: 100%; }
+  .peek-bag svg { width: 28px; height: 28px; }
+  .peek-badge {
+    position: absolute; top: -4px; right: -4px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px;
+    display: grid; place-items: center; background: #f8f3e8; color: #c0283f;
+    font: 600 .8rem/1 var(--sans); box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+  }
+  .peek-badge[hidden] { display: none; }
+  .hero.hero-wheel { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  .site-foot { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+
+  /* sheet: smaller box picture, simple lines */
+  .hero-wheel .gift { width: 128px; height: 100px; margin: 0 auto .3rem; }
+  .hero-wheel .tray .tray-body { gap: .8rem; padding-bottom: 0; }
+  .tray-summary { font-size: .78rem; }
+  .tl {
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    grid-template-areas: "img name amt" "img sub sub" "qty qty rm" "fl fl fl";
+    gap: .2rem .75rem; padding: .9rem 0; border-bottom: 1px solid #e6dac2;
+  }
+  .tl .tick { display: none; }
+  .tl img { grid-area: img; align-self: center; width: 56px; height: 56px; }
+  .tl-name { grid-area: name; align-self: end; font-size: 1.2rem; }
+  .tl-name small { display: none; }
+  .tl-amt { grid-area: amt; align-self: end; font-size: 1rem; font-weight: 500; }
+  .tl-foot { display: contents; }
+  .tl .boxes { grid-area: sub; align-self: start; font-size: .78rem; color: #8d7b64; }
+  .tl-ctrl { grid-area: qty; justify-content: flex-start; margin-top: .45rem; }
+  .tl-ctrl .pcs-label { display: none; }
+  .qty button { width: 42px; height: 40px; font-size: 1.35rem; }
+  .qty .pcs { min-width: 2.6ch; }
+  .tl-ctrl::after { content: "pieces"; font-size: .8rem; color: #8d7b64; }
+  .tl-rm { grid-area: rm; align-self: center; margin-top: .45rem; width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 50%; border: 1px solid #e6dac2; font-size: 0; color: #9b8466; }
+  .tl-rm svg { width: 18px; height: 18px; }
+  .tl-custom { grid-area: fl; margin-top: .35rem; }
+  .tl-custom .pcs-label { display: none; }
+  .tl-custom input { padding: .65rem .75rem; font-size: .9rem; border-radius: 10px; }
+
+  /* totals and note */
+  .tray-totals { padding: .2rem 0; }
+  .tray-totals .sel { display: none; }
+  .tray-totals strong { font-size: 1.7rem; }
+  .note textarea { min-height: 54px; border-radius: 10px; }
+
+  /* WhatsApp buttons stay on screen at the bottom of the sheet */
+  .send-label { margin: .2rem 0 -.4rem; }
+  .send-row {
+    position: sticky; bottom: 0; z-index: 2;
+    margin: 0 -1rem; padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom));
+    background: #f8f3e8; box-shadow: 0 -8px 16px rgba(248, 243, 232, .95), 0 -1px 0 #e6dac2;
+  }
+  .send-row .btn { min-height: 50px; font-size: .8rem; border-radius: 14px; }
+  .tray-fine { order: 98; padding-bottom: .4rem; }
+  .tray-back { order: 99; margin-bottom: 1rem; }
 }
