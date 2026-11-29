@@ -238,8 +238,14 @@
     if (c) {
       c.on = true;
       render(id);
-      showLine(id);
-      toast(`${p.name} is in your order. Choose pieces and type your flavour there.`);
+      if (desktop()) {
+        showLine(id);
+        toast(`${p.name} is in your order. Choose pieces and type your flavour there.`);
+      } else {
+        // phones: never open the order by itself; only the red bag opens it
+        const pk = $("trayPeek"); pk.classList.remove("catch"); void pk.offsetWidth; pk.classList.add("catch");
+        toast(`${p.name} is already in your order · tap the bag to change pieces`);
+      }
       return;
     }
     if (!srcEl) {
@@ -415,6 +421,44 @@
   backdrop.addEventListener("click", () => closeSheet());
   addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
   addEventListener("popstate", () => closeSheet(true));   // phone back button closes the sheet
+
+  /* swipe the order sheet down to close it (from the top bar, or anywhere once the list is scrolled to the top) */
+  {
+    const body = $("trayBody");
+    let sy = null, st = 0, dy = 0, pulling = false, fromTop = false;
+    tray.addEventListener("touchstart", (e) => {
+      if (desktop() || !tray.classList.contains("open") || e.touches.length > 1) return;
+      if (e.target.closest("textarea, input")) return;
+      const t = e.touches[0];
+      fromTop = t.clientY - tray.getBoundingClientRect().top < 70;
+      if (!fromTop && body.scrollTop > 0) return;
+      sy = t.clientY; st = performance.now(); dy = 0; pulling = false;
+    }, { passive: true });
+    tray.addEventListener("touchmove", (e) => {
+      if (sy === null) return;
+      dy = e.touches[0].clientY - sy;
+      if (!pulling) {
+        if (dy < -6 || (!fromTop && body.scrollTop > 0)) { sy = null; return; }   // scrolling the list up: leave it alone
+        if (dy < 8) return;
+        pulling = true;
+        tray.classList.add("pulling");
+      }
+      e.preventDefault();
+      tray.style.transform = `translateY(${Math.max(0, dy)}px)`;
+    }, { passive: false });
+    const end = () => {
+      if (sy === null) return;
+      const fast = dy > 60 && dy / Math.max(1, performance.now() - st) > 0.5;
+      sy = null;
+      if (!pulling) return;
+      pulling = false;
+      tray.classList.remove("pulling");
+      tray.style.transform = "";
+      if (dy > 120 || fast) closeSheet();
+    };
+    tray.addEventListener("touchend", end);
+    tray.addEventListener("touchcancel", end);
+  }
 
   /* if a host badge covers the order bar on phones, lift the bar above it */
   function liftTray() {

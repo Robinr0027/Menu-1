@@ -514,3 +514,9 @@
   .tray-fine { order: 98; padding-bottom: .4rem; }
   .tray-back { order: 99; margin-bottom: 1rem; }
 }
+@media (max-width: 899px) {
+  /* while the sheet is being swiped down it follows the finger */
+  .hero-wheel .tray.pulling { transition: none !important; }
+  .hero-wheel .tray.pulling .tray-body { overflow: hidden; }
+  .sheet-handle { width: 48px; height: 5px; background: #cdbb94; }
+}
