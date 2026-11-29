@@ -464,6 +464,10 @@
   /* "Back to chocolates" goes to the end of the list instead of under the X */
   .tray-back { order: 99; align-self: stretch; justify-content: center; margin-top: .2rem; padding: .8rem; }
   .tray-back svg { transform: rotate(180deg); }
+  /* the side dots sat on top of the right arrow: on phones the "01 — 06" counter shows the position instead */
+  .hw-dots { display: none; }
+  .hero-wheel .turn-prev { left: 10px; }
+  .hero-wheel .turn-next { right: 10px; }
   /* messages wrap inside the screen instead of running off it */
   .toast { white-space: normal; text-align: center; width: max-content; max-width: calc(100vw - 2rem); border-radius: 14px; line-height: 1.35; }
 }
