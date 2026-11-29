@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e120c">
+  <title>Amelora · the choco house — Christmas Chocolate Collection</title>
+  <meta name="description" content="Amelora's Christmas Chocolate Collection. Spin the lazy Susan, pick your boxes and pre-book on WhatsApp.">
+  <link rel="icon" href="assets/logo-mark.png">
+  <link rel="apple-touch-icon" href="assets/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="susan.css">
+</head>
+<body class="home">
+  <header class="site-head">
+    <a class="brand" href="#top" aria-label="Amelora, the choco house">
+      <span class="logo-badge"><img src="assets/logo-mark.png" alt=""></span>
+      <span class="brand-word">Amelora<small>the choco house</small></span>
+    </a>
+    <nav class="site-nav caps" aria-label="Main">
+      <a href="#top">Collection</a>
+      <a href="#ingredients">Ingredients</a>
+      <a href="#order">How to order</a>
+    </nav>
+    <div class="numbers" aria-label="WhatsApp numbers">
+      <span class="numbers-label caps">WhatsApp</span>
+      <a class="num" data-num="7338972643" href="https://wa.me/917338972643" target="_blank" rel="noopener" title="Copy number and open WhatsApp">
+        <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg>
+        <span>73389 72643</span>
+      </a>
+      <a class="num" data-num="6374231507" href="https://wa.me/916374231507" target="_blank" rel="noopener" title="Copy number and open WhatsApp">
+        <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg>
+        <span>63742 31507</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="caps gold">Christmas Chocolate Collection</p>
+        <h1 id="hero-title" class="serif">A little taste of <em>luxury.</em></h1>
+        <ol class="steps" aria-label="How to order">
+          <li><span class="step-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>1</b> Turn the table</span></li>
+          <li><span class="step-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.3 15a1.5 1.5 0 0 1 2.4-1.8L9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>2</b> Tap a chocolate</span></li>
+          <li><span class="step-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h5M15 12h4M17 10v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".5"/></svg></span><span><b>3</b> Choose pieces</span></li>
+          <li><span class="step-ico wa"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg></span><span><b>4</b> Send on WhatsApp</span></li>
+        </ol>
+        <ol class="index" id="index" aria-label="Jump to a box"></ol>
+      </div>
+
+      <div class="susan-wrap" id="wrap">
+        <div class="stage" id="stage" tabindex="0" aria-label="Chocolate turntable. Use the left and right arrow keys to turn it. Press Enter to add the box in front to your order.">
+          <div class="tilt">
+            <div class="table-top"></div>
+            <div class="disc" id="disc">
+              <div class="disc-face"></div>
+              <div class="disc-hub"><span class="hub-logo"><img src="assets/logo-mark.png" alt="" draggable="false"></span></div>
+              <div id="slots"></div>
+            </div>
+          </div>
+
+          <button class="pop" id="pop" type="button" tabindex="-1" aria-hidden="true">
+            <span class="pop-shadow"></span>
+            <img id="popImg" alt="" draggable="false">
+          </button>
+
+          <button class="turn turn-prev" id="prev" type="button" aria-label="Turn to previous box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="turn turn-next" id="next" type="button" aria-label="Turn to next box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <p class="counter caps" id="counter" aria-hidden="true">01 / 06</p>
+
+        <!-- description card, directly under the popped-out box (it never covers anything) -->
+        <div class="callout idle" id="callout" aria-live="polite">
+          <span class="callout-notch" aria-hidden="true"></span>
+          <div class="callout-hint">
+            <span class="hint-arrows" aria-hidden="true"><span>‹</span><span>›</span></span>
+            <span>Tap the arrows to turn the table and see each chocolate</span>
+          </div>
+          <div class="callout-body">
+            <div class="c-main">
+              <div class="callout-top">
+                <span class="callout-no serif" id="cNo">N° 01</span>
+                <span class="callout-tag caps" id="cTag" hidden></span>
+              </div>
+              <h2 class="serif" id="cName">Cacao Cubes</h2>
+              <p class="callout-line serif" id="cLine"></p>
+              <p class="callout-desc" id="cDesc"></p>
+            </div>
+            <div class="c-side">
+              <p class="c-price"><span class="serif" id="cPrice">₹240</span><span class="caps">per box</span></p>
+              <dl class="callout-facts">
+                <div><dt class="caps">Box</dt><dd>6 pieces</dd></div>
+                <div><dt class="caps">Shape</dt><dd id="cShape"></dd></div>
+              </dl>
+              <button class="btn add" id="cAdd" type="button">+ Add to order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- the order list -->
+      <aside class="tray" id="tray" aria-labelledby="tray-title">
+        <button class="tray-peek" id="trayPeek" type="button" aria-expanded="false" aria-controls="trayBody">
+          <span class="peek-thumbs" id="peekThumbs" aria-hidden="true"></span>
+          <span class="peek-left">
+            <span class="caps">Your order</span>
+            <span class="peek-sel" id="peekSel">Nothing selected yet</span>
+          </span>
+          <span class="peek-sum"><strong id="peekTotal">₹0</strong><span class="peek-pcs"><span id="peekCount">0</span> pieces</span></span>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div class="tray-body" id="trayBody">
+          <div class="tray-head">
+            <h2 class="tray-title serif" id="tray-title">Your order</h2>
+            <p class="tray-summary" id="traySummary" aria-live="polite">Nothing selected yet</p>
+          </div>
+          <div class="tray-empty" id="trayEmpty">
+            <span class="empty-ico" aria-hidden="true">🍫</span>
+            <p>Your order is empty.<br>Tap a chocolate on the table to add it here.</p>
+          </div>
+          <ul class="tray-lines" id="lines"></ul>
+          <div class="tray-totals" id="totals" hidden>
+            <div class="sel"><span>Selected</span><span id="selText">—</span></div>
+            <div class="grand"><span>Total to pay</span><strong id="total">₹0</strong></div>
+            <div class="adv"><span>50% advance to confirm</span><span id="advance">₹0</span></div>
+          </div>
+          <label class="note">
+            <span class="caps">Allergies or special requests (optional)</span>
+            <textarea id="note" rows="2" placeholder="For example: nut allergy, needed by 24 Dec"></textarea>
+          </label>
+          <p class="send-label caps">Send my order on WhatsApp to</p>
+          <div class="send-row">
+            <a class="btn wa send" data-num="7338972643" target="_blank" rel="noopener" aria-disabled="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#ico-wa"/></svg>
+              73389 72643
+            </a>
+            <a class="btn wa send" data-num="6374231507" target="_blank" rel="noopener" aria-disabled="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#ico-wa"/></svg>
+              63742 31507
+            </a>
+          </div>
+          <p class="tray-fine">Tapping a number copies it and opens WhatsApp with your order typed in. Pre-booking only · 50% advance confirms.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="story" id="ingredients" aria-labelledby="ing-title">
+      <div class="rule caps">Crafted with premium ingredients</div>
+      <h2 id="ing-title" class="serif">Our chocolates are made with carefully selected ingredients.</h2>
+      <ul class="chips">
+        <li>Butter</li><li>Pistachios</li><li>Almonds</li><li>Dates</li><li>Cashews</li><li>Rose petals</li>
+        <li>Black raisins</li><li>Pumpkin seeds</li><li>Cranberries</li><li>Sunflower seeds</li><li>Edible sprinkles</li>
+      </ul>
+    </section>
+
+    <section class="story" id="order" aria-labelledby="order-title">
+      <div class="rule caps">Made just the way you like it</div>
+      <h2 id="order-title" class="serif">How to order</h2>
+      <div class="story-grid">
+        <article>
+          <p class="caps gold">Customise</p>
+          <p>Ingredients can be changed to suit your preferences and diet. Box quantities can be changed too. Bulk and special-occasion orders are welcome.</p>
+        </article>
+        <article>
+          <p class="caps gold">Ordering policy</p>
+          <ol class="policy">
+            <li>All orders are taken on a pre-booking basis only.</li>
+            <li>A 50% advance on the order total confirms your booking.</li>
+            <li>The balance is paid before delivery or collection.</li>
+          </ol>
+        </article>
+        <article>
+          <p class="caps gold">Allergen advisory</p>
+          <p>Our chocolates may contain, or come into contact with, nuts, dairy and other allergens. Please tell us about any allergies or dietary needs before you order.</p>
+        </article>
+      </div>
+
+      <div class="contact">
+        <span class="logo-badge big"><img src="assets/logo.png" alt="Amelora, the choco house"></span>
+        <div>
+          <p class="caps gold">Place your orders</p>
+          <p class="contact-lines serif">
+            WhatsApp <a class="num-link" data-num="7338972643" href="https://wa.me/917338972643" target="_blank" rel="noopener">73389 72643</a> · <a class="num-link" data-num="6374231507" href="https://wa.me/916374231507" target="_blank" rel="noopener">63742 31507</a><br>
+            Instagram <a href="https://instagram.com/amelorabyrk" target="_blank" rel="noopener">@amelorabyrk</a>
+          </p>
+          <p class="contact-note">Follow us on Instagram for more chocolate creations and festive surprises.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p class="caps">Pre-booking only · WhatsApp 7338972643 · 6374231507 · @amelorabyrk</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ico-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  </svg>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="susan.js"></script>
+</body>
+</html>
