@@ -14,7 +14,6 @@
   --sans: "Jost", "Futura", "Century Gothic", "Segoe UI", sans-serif;
   --ease: cubic-bezier(.22, .9, .25, 1);
 }
-
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -30,7 +29,6 @@ img, svg { display: block; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
-
 .caps {
   font-family: var(--sans);
   font-size: .72rem;
@@ -40,8 +38,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .serif { font-family: var(--serif); }
 .gold { color: var(--gold); }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
 /* ---------- header ---------- */
 .site-head {
   position: sticky; top: 0; z-index: 50;
@@ -68,7 +64,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .site-nav { display: flex; gap: clamp(.8rem, 2.4vw, 2rem); }
 .site-nav a { text-decoration: none; color: var(--cream-2); padding: .3rem 0; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--gold); border-color: var(--gold); }
-
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
   padding: .85rem 1.5rem;
@@ -80,12 +75,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: transform .2s var(--ease), background .2s, color .2s;
 }
 .btn:hover { transform: translateY(-2px); background: var(--gold-2); }
-.btn.ghost { background: transparent; color: var(--gold); }
-.btn.ghost:hover { background: rgba(196, 175, 129, .12); }
-
 .rule { display: flex; align-items: center; gap: 1rem; color: var(--gold); }
 .rule::before, .rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(196, 175, 129, .6), transparent); }
-
 .site-foot {
   padding: 3rem clamp(1rem, 4vw, 3rem) 2.5rem;
   border-top: 1px solid rgba(196, 175, 129, .18);
@@ -93,15 +84,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--muted);
 }
 .site-foot strong { color: var(--cream); font-weight: 400; }
-
 .plate-svg { width: 100%; height: 100%; overflow: visible; }
-
 /* veg / non-veg mark */
 .diet { width: 16px; height: 16px; border: 1.5px solid #3f9b4f; display: grid; place-items: center; flex: none; }
 .diet::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3f9b4f; }
-.diet.nonveg { border-color: #a5432f; }
-.diet.nonveg::after { background: #a5432f; border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-
 /* ---------- WhatsApp numbers, top right ---------- */
 .numbers { display: flex; align-items: center; gap: .5rem; }
 .numbers-label { color: var(--muted); font-size: .56rem; margin-right: .2rem; }
@@ -117,7 +103,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .num.copied { background: #f2c4cf; color: var(--cocoa); border-color: #f2c4cf; }
 .wa-ico { width: 16px; height: 16px; color: #7fd49a; flex: none; }
 .num.copied .wa-ico { color: var(--cocoa); }
-
 .toast {
   position: fixed; left: 50%; top: 84px; z-index: 200;
   transform: translate(-50%, -20px); opacity: 0; pointer-events: none;
@@ -128,8 +113,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: opacity .25s, transform .3s var(--ease);
 }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
-
-@media (max-width: 1180px) { .site-nav { display: none; } }
+@media (max-width: 1180px) {
+  .site-nav { display: none; }
+}
 @media (max-width: 760px) {
   .site-head { padding: .55rem .8rem; gap: .5rem; padding-top: max(.55rem, env(safe-area-inset-top)); }
   .logo-badge { width: 42px; height: 42px; }
@@ -146,7 +132,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .brand-word small { display: none; }
   .brand-word { font-size: 1.2rem; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
