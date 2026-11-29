@@ -437,6 +437,33 @@
 }
 .sh-thread { background: linear-gradient(#f3dc95, #c4a45e); box-shadow: 0 0 4px rgba(243, 220, 149, .7); }
 
+/* the side dots sat on top of the right arrow on every screen: the "01 — 06" counter and the list show the position instead */
+.hw-dots { display: none !important; }
+
+/* ================= corporate, bulk orders and return gifts ================= */
+.gift-cards { list-style: none; padding: 0; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; max-width: 1040px; text-align: left; }
+.gift-cards li {
+  display: flex; flex-direction: column; gap: .55rem; padding: 1.5rem 1.4rem 1.4rem; border-radius: 16px;
+  background: linear-gradient(180deg, rgba(196, 175, 129, .12), rgba(246, 239, 226, .03));
+  border: 1px solid rgba(196, 175, 129, .35);
+}
+.gc-ico { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--cocoa); }
+.gc-ico svg { width: 24px; height: 24px; }
+.gift-cards h3 { font-family: var(--serif); font-size: 1.7rem; font-weight: 500; margin: .3rem 0 0; line-height: 1.1; color: var(--cream); }
+.gift-cards p { margin: 0; color: var(--cream-2); font-size: .95rem; }
+.gift-cards ul { margin: 0; padding-left: 1.1rem; color: var(--cream-2); font-size: .88rem; }
+.gift-cards ul li { display: list-item; padding: 0; border: 0; background: none; border-radius: 0; }
+.gift-cards .btn { margin-top: auto; align-self: flex-start; background: #25a35a; border-color: #25a35a; color: #fff; padding: .8rem 1.2rem; font-size: .66rem; letter-spacing: .14em; }
+.gift-cards .btn:hover { background: #2bb866; }
+.gift-cards .btn svg { width: 16px; height: 16px; }
+.gift-note { margin: 1.4rem 0 0; color: var(--muted); font-style: italic; font-family: var(--serif); font-size: 1.1rem; }
+@media (max-width: 899px) {
+  .gift-cards { grid-template-columns: 1fr; gap: .9rem; }
+  .gift-cards li { padding: 1.2rem 1.1rem; }
+  .gift-cards h3 { font-size: 1.5rem; }
+  .gift-cards .btn { align-self: stretch; margin-top: .4rem; }
+}
+
 /* ================= phones: tidy order sheet (clean top bar, X never covers anything) ================= */
 @media (max-width: 899px) {
   /* closed: fully off the screen and hidden, so no strip peeks out under the order bar */
@@ -464,8 +491,6 @@
   /* "Back to chocolates" goes to the end of the list instead of under the X */
   .tray-back { order: 99; align-self: stretch; justify-content: center; margin-top: .2rem; padding: .8rem; }
   .tray-back svg { transform: rotate(180deg); }
-  /* the side dots sat on top of the right arrow: on phones the "01 — 06" counter shows the position instead */
-  .hw-dots { display: none; }
   .hero-wheel .turn-prev { left: 10px; }
   .hero-wheel .turn-next { right: 10px; }
   /* messages wrap inside the screen instead of running off it */
