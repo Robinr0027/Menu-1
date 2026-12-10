@@ -3,6 +3,7 @@
 (function () {
   "use strict";
   const { PRODUCTS, FLAVOURS, flavourSVG, CONFIG, inr, orderMessage, waUrl } = window.AMELORA;
+  const A = window.AMELORA;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (id) => document.getElementById(id);
   const CART_KEY = "amelora-cart-v3-" + CONFIG.key;
@@ -150,6 +151,7 @@
     C.desc.textContent = p.desc;
     C.tops.innerHTML = (p.tops || []).map((t) => `<li>${t}</li>`).join("");
     C.price.textContent = inr(p.price);
+    C.price.nextElementSibling.textContent = A.perLabel(p);
     dressGarnish(p, idx * 97);
     syncAddBtn();
   }
@@ -287,8 +289,8 @@
           <span class="tl-name"><small>N° ${p.no} · ${p.shape}</small>${p.name}</span>
           <span class="tl-amt"></span>
           <div class="tl-ctrl">
-            <span class="pcs-label caps">Pieces needed</span>
-            <span class="qty"><button type="button" data-a="dec" aria-label="6 fewer pieces of ${p.name}">−</button><span class="pcs" aria-live="polite"></span><button type="button" data-a="inc" aria-label="6 more pieces of ${p.name}">+</button></span>
+            <span class="pcs-label caps">${p.pcs > 1 ? "Pieces" : "Bars"} needed</span>
+            <span class="qty"><button type="button" data-a="dec" aria-label="${p.pcs > 1 ? p.pcs + " fewer pieces" : "One less"} of ${p.name}">−</button><span class="pcs" aria-live="polite"></span><button type="button" data-a="inc" aria-label="${p.pcs > 1 ? p.pcs + " more pieces" : "One more"} of ${p.name}">+</button></span>
           </div>
           <label class="tl-custom"><span class="caps pcs-label">Flavour</span><input type="text" maxlength="80" placeholder="Type flavour, e.g. Pista + Dark" aria-label="Type the flavour you want for ${p.name}"></label>
           <div class="tl-foot"><span class="boxes"></span><button type="button" class="tl-rm" aria-label="Remove ${p.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-trash"/></svg>Remove</button></div>`;
@@ -306,19 +308,19 @@
       }
       c.li.querySelector(".tick input").checked = c.on;
       c.li.classList.toggle("off", !c.on);
-      c.li.querySelector(".pcs").textContent = c.qty * 6;
-      c.li.querySelector(".boxes").textContent = `${c.qty} box${c.qty > 1 ? "es" : ""} × ${inr(p.price)}`;
+      c.li.querySelector(".pcs").textContent = c.qty * p.pcs;
+      c.li.querySelector(".boxes").textContent = `${c.qty} ${A.plural(p, c.qty)} × ${inr(p.price)}`;
       c.li.querySelector(".tl-amt").textContent = inr(p.price * c.qty);
       if (flashId === id) { c.li.classList.remove("hl"); void c.li.offsetWidth; c.li.classList.add("hl"); }
     });
 
-    let total = 0, boxes = 0;
-    cart.forEach((c, id) => { if (c.on) { total += byId(id).price * c.qty; boxes += c.qty; } });
+    let total = 0, boxes = 0, pieces = 0;
+    cart.forEach((c, id) => { if (c.on) { total += byId(id).price * c.qty; boxes += c.qty; pieces += c.qty * byId(id).pcs; } });
     $("trayEmpty").hidden = cart.size > 0;
     $("totals").hidden = cart.size === 0;
     $("total").textContent = inr(total);
     $("advance").textContent = inr(Math.ceil(total / 2));
-    $("peekCount").textContent = boxes * 6;
+    $("peekCount").textContent = pieces;
     $("peekTotal").textContent = inr(total);
     tray.classList.toggle("has-items", boxes > 0);
 
@@ -329,8 +331,8 @@
     badge.textContent = k; badge.hidden = k === 0;
     $("trayPeek").setAttribute("aria-label", k ? `Your order: ${k} chocolate${k > 1 ? "s" : ""}, ${inr(total)}` : "Your order is empty");
     $("peekSel").textContent = k ? `${k} chocolate${k > 1 ? "s" : ""}` : (cart.size ? "None ticked" : "Nothing yet");
-    $("traySummary").textContent = k ? `${sel} · ${boxes * 6} pieces · ${inr(total)}` + (unticked ? ` · ${unticked} not ticked` : "") : sel;
-    $("selText").textContent = k ? `${k} chocolate${k > 1 ? "s" : ""} · ${boxes * 6} pieces` : "—";
+    $("traySummary").textContent = k ? `${sel} · ${pieces} pieces · ${inr(total)}` + (unticked ? ` · ${unticked} not ticked` : "") : sel;
+    $("selText").textContent = k ? `${k} chocolate${k > 1 ? "s" : ""} · ${pieces} pieces` : "—";
     const giftItems = $("giftItems");
     giftItems.innerHTML = chosen.slice(-5).map((p, i) => `<img src="${p.img}" alt="" style="--i:${i}">`).join("");
     gift.classList.toggle("full", k > 0);

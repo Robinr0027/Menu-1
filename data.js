@@ -7,37 +7,37 @@
       id: "cubes", no: "01", name: "Cacao Cubes", shape: "Square",
       line: "Square-shaped premium chocolates",
       desc: "Glossy squares in milk, dark and white chocolate, each crowned with a whole almond, pistachio, cranberry and a flake of gold.",
-      price: 240, tops: ["Whole almond", "Pistachio", "Cranberry", "Gold leaf"], nuts: ["almond", "pistachio", "cranberry", "gold"], img: "assets/cut/cubes.png?v=18",
+      price: 280, tops: ["Whole almond", "Pistachio", "Cranberry", "Gold leaf"], nuts: ["almond", "pistachio", "cranberry", "gold"], img: "assets/cut/cubes.png?v=18",
     },
     {
       id: "bars", no: "02", name: "Velvet Bars", shape: "Rectangle",
       line: "Rectangular-shaped premium chocolates",
       desc: "Thick, glossy bars loaded with whole almonds, cashews, pistachios and cranberries. Snap off a piece or share the bar.",
-      price: 240, tops: ["Almonds", "Cashews", "Pistachio", "Cranberry"], nuts: ["almond", "cashew", "pistachio", "cranberry"], img: "assets/cut/bars.png?v=18",
+      price: 280, tops: ["Almonds", "Cashews", "Pistachio", "Cranberry"], nuts: ["almond", "cashew", "pistachio", "cranberry"], img: "assets/cut/bars.png?v=18",
     },
     {
-      id: "halos", no: "03", name: "Choco Halos", shape: "Donut",
-      line: "Donut-shaped chocolates",
-      desc: "Glossy chocolate rings with a fine white drizzle, chopped pistachio, almond slivers and gold. Pretty enough to gift.",
-      price: 260, tops: ["White drizzle", "Pistachio", "Almond slivers", "Gold leaf"], nuts: ["pistachio", "almond", "gold"], img: "assets/cut/halos.png?v=18",
-    },
-    {
-      id: "noel", no: "04", name: "Noel Collection", shape: "Festive shapes",
+      id: "noel", no: "03", name: "Noel Collection", shape: "Festive shapes",
       line: "Exclusive Christmas-themed chocolates",
       desc: "Santa, Christmas tree, bell and star in milk, dark and white chocolate, finished with gold leaf. Made only for the season.",
-      price: 400, tops: ["Gold leaf", "Gold dust", "Pistachio"], nuts: ["gold", "pistachio", "cranberry"], img: "assets/cut/noel.png?v=18", tag: "Christmas exclusive",
+      price: 430, tops: ["Gold leaf", "Gold dust", "Pistachio"], nuts: ["gold", "pistachio", "cranberry"], img: "assets/cut/noel.png?v=18", tag: "Christmas exclusive",
     },
     {
-      id: "stix", no: "05", name: "Cacao Stix", shape: "Sticks",
+      id: "stix", no: "04", name: "Cacao Sticks", shape: "Sticks",
       line: "Premium chocolate sticks",
       desc: "Slim chocolate sticks topped with almond slivers, pistachios and cranberries, tied with a gold bow. Easy to share.",
-      price: 280, tops: ["Almond slivers", "Pistachio", "Cranberry", "Gold leaf"], nuts: ["almond", "pistachio", "cranberry", "gold"], img: "assets/cut/stix.png?v=18",
+      price: 310, tops: ["Almond slivers", "Pistachio", "Cranberry", "Gold leaf"], nuts: ["almond", "pistachio", "cranberry", "gold"], img: "assets/cut/stix.png?v=18",
     },
     {
-      id: "mystery", no: "06", name: "Mystery Box", shape: "Surprise",
+      id: "mystery", no: "05", name: "Mystery Box", shape: "Surprise",
       line: "A surprise assortment of specially curated chocolates",
       desc: "Squares, hearts, rings and more in one gift box. The shapes stay a secret until the lid comes off.",
-      price: 320, tops: ["Assorted", "Gold leaf", "Almonds", "Pistachio"], nuts: ["almond", "pistachio", "gold", "cranberry", "cashew"], img: "assets/cut/mystery.png?v=18",
+      price: 350, tops: ["Assorted", "Gold leaf", "Almonds", "Pistachio"], nuts: ["almond", "pistachio", "gold", "cranberry", "cashew"], img: "assets/cut/mystery.png?v=18",
+    },
+    {
+      id: "signature", no: "06", name: "Signature Bar", shape: "Slab",
+      line: "Our signature loaded chocolate slab",
+      desc: "A thick milk chocolate slab packed with almonds, cashews, walnuts, pumpkin seeds and chocolate chips, finished with gold pearls.",
+      price: 350, tops: ["Almonds", "Cashews", "Walnuts", "Pumpkin seeds"], nuts: ["almond", "cashew", "gold"], img: "assets/cut/signature.png?v=21", tag: "New", pcs: 1, unit: "bar",
     },
   ];
 
@@ -61,7 +61,9 @@
 
   /* site settings from config.js */
   const CONFIG = Object.assign({ priceFactor: 1, label: "", key: "normal" }, window.AMELORA_CONFIG || {});
-  PRODUCTS.forEach((p) => { p.price = Math.round(p.price * CONFIG.priceFactor); });
+  PRODUCTS.forEach((p) => { p.price = Math.round(p.price * CONFIG.priceFactor); p.pcs = p.pcs || 6; p.unit = p.unit || "box"; });
+  const plural = (p, n) => p.unit + (n > 1 ? (p.unit === "box" ? "es" : "s") : "");
+  const perLabel = (p) => p.pcs > 1 ? `per ${p.unit} · ${p.pcs} pieces` : `per ${p.unit}`;
 
   const WHATSAPP = ["7338972643", "6374231507"];
   const inr = (n) => "₹" + n.toLocaleString("en-IN");
@@ -73,7 +75,8 @@
     items.forEach(({ p, qty, flavour }, i) => {
       const amt = p.price * qty;
       total += amt;
-      msg += `${i + 1}. N° ${p.no} ${p.name} (${p.shape})\n   Pieces needed: ${qty * 6} (${qty} box${qty > 1 ? "es" : ""} × ${inr(p.price)})\n   Flavour: ${(flavour || "").trim()}\n   Amount: ${inr(amt)}\n\n`;
+      const need = p.pcs > 1 ? `Pieces needed: ${qty * p.pcs} (${qty} ${plural(p, qty)} × ${inr(p.price)})` : `${p.unit[0].toUpperCase() + p.unit.slice(1)}s needed: ${qty} (${qty} × ${inr(p.price)})`;
+      msg += `${i + 1}. N° ${p.no} ${p.name} (${p.shape})\n   ${need}\n   Flavour: ${(flavour || "").trim()}\n   Amount: ${inr(amt)}\n\n`;
     });
     msg += `(Please type the flavour you want for each box if not filled. Recommended: ${FLAVOURS.filter((f) => f.main).map((f) => f.full).join(", ")}. Also: ${FLAVOURS.filter((f) => f.rec).map((f) => f.full).join(", ")}. You can mix two or more.)\n\n`;
     msg += `Total: ${inr(total)}\n50% advance to confirm: ${inr(Math.ceil(total / 2))}\n\n`;
@@ -101,5 +104,5 @@
     );
   }
 
-  window.AMELORA = { PRODUCTS, FLAVOURS, flavourById, flavourSVG, WHATSAPP, CONFIG, inr, orderMessage, waUrl, plateSVG };
+  window.AMELORA = { plural, perLabel, PRODUCTS, FLAVOURS, flavourById, flavourSVG, WHATSAPP, CONFIG, inr, orderMessage, waUrl, plateSVG };
 })();
