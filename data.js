@@ -28,13 +28,7 @@
       price: 310, tops: ["Almond slivers", "Pistachio", "Cranberry", "Gold leaf"], nuts: ["almond", "pistachio", "cranberry", "gold"], img: "assets/cut/stix.png?v=18",
     },
     {
-      id: "mystery", no: "05", name: "Mystery Box", shape: "Surprise",
-      line: "A surprise assortment of specially curated chocolates",
-      desc: "Squares, hearts, rings and more in one gift box. The shapes stay a secret until the lid comes off.",
-      price: 350, tops: ["Assorted", "Gold leaf", "Almonds", "Pistachio"], nuts: ["almond", "pistachio", "gold", "cranberry", "cashew"], img: "assets/cut/mystery.png?v=18",
-    },
-    {
-      id: "signature", no: "06", name: "Signature Bar", shape: "Slab",
+      id: "signature", no: "05", name: "Signature Bar", shape: "Slab",
       line: "Our signature loaded chocolate slab",
       desc: "A thick milk chocolate slab packed with almonds, cashews, walnuts, pumpkin seeds and chocolate chips, finished with gold pearls.",
       price: 350, tops: ["Almonds", "Cashews", "Walnuts", "Pumpkin seeds"], nuts: ["almond", "cashew", "gold"], img: "assets/cut/signature.png?v=21", tag: "New", pcs: 1, unit: "bar",
